@@ -1,0 +1,42 @@
+---
+const chapters = [
+  { id: 'chapter-hero', label: '01 BOOTH' },
+  { id: 'chapter-step-inside', label: '02 STEP IN' },
+  { id: 'chapter-countdown', label: '03 FLASH' },
+  { id: 'chapter-four-ways', label: '04 MODES' },
+  { id: 'chapter-looks', label: '05 LOOKS' },
+  { id: 'chapter-templates', label: '06 FRAMES' },
+  { id: 'chapter-share', label: '07 SHARE' },
+  { id: 'chapter-why', label: '08 PRIVATE' },
+  { id: 'chapter-finale', label: '09 YOUR TURN' },
+];
+---
+
+<aside
+  aria-label="Chapter index"
+  class="hidden xl:flex fixed left-5 top-1/2 -translate-y-1/2 z-[150] items-stretch gap-3 select-none"
+>
+  <div class="w-[2px] bg-sand-300 rounded-full relative overflow-hidden">
+    <div
+      id="chapter-progress-bar"
+      class="w-full bg-rose-700 rounded-full origin-top transition-transform duration-75"
+      style="height: 100%; transform: scaleY(0.11);"
+    />
+  </div>
+
+  <div class="flex flex-col gap-2.5 py-0.5">
+    {
+      chapters.map((c, idx) => (
+        <a
+          href={`#${c.id}`}
+          data-chapter-link={c.id}
+          class={`mono-xs no-underline transition-all duration-200 flex items-center gap-2 ${
+            idx === 0 ? 'is-active text-rose-700 font-semibold translate-x-1' : 'text-cocoa-500 hover:text-rose-700'
+          }`}
+        >
+          {c.label}
+        </a>
+      ))
+    }
+  </div>
+</aside>

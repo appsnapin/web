@@ -1,0 +1,38 @@
+---
+import Base from '@/layouts/Base.astro';
+import Hero from '@/components/home/Hero.astro';
+import StepInside from '@/components/home/StepInside.astro';
+import Countdown from '@/components/home/Countdown.astro';
+import FourWays from '@/components/home/FourWays.astro';
+import Looks from '@/components/home/Looks.astro';
+import Templates from '@/components/home/Templates.astro';
+import Share from '@/components/home/Share.astro';
+import Why from '@/components/home/Why.astro';
+import Finale from '@/components/home/Finale.astro';
+import { organizationJsonLd, websiteJsonLd } from '@/lib/jsonld';
+---
+
+<Base
+  title="SNAPIN — The Digital Photobooth for Little Moments"
+  description="A photobooth in your browser. Take photo strips, polaroids and collages, tune the look, and share them. Little moments. Big memories."
+  path="/"
+  jsonLd={[organizationJsonLd(), websiteJsonLd()]}
+>
+  <main id="main-content">
+    <Hero />
+    <StepInside />
+    <Countdown />
+    <FourWays />
+    <Looks />
+    <Templates />
+    <Share />
+    <Why />
+    <Finale />
+  </main>
+
+  <script>
+    import { initMotionRuntime } from '@/motion/runtime';
+    const cleanup = initMotionRuntime();
+    window.addEventListener('pagehide', cleanup, { once: true });
+  </script>
+</Base>

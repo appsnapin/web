@@ -1,0 +1,22 @@
+---
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  heading: string;
+  kicker?: string;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const { title, description, path, heading, kicker, jsonLd } = Astro.props;
+---
+
+<Base title={title} description={description} path={path} jsonLd={jsonLd}>
+  <main id="main-content" class="max-w-5xl mx-auto px-6 pt-32 pb-24">
+    {kicker && <p class="mono-xs text-rose-700 mb-2">{kicker}</p>}
+    <h1 class="display-lg text-cocoa-900 m-0 mb-8">{heading}</h1>
+    <slot />
+  </main>
+</Base>

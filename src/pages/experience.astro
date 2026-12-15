@@ -1,0 +1,60 @@
+---
+import Page from '@/layouts/Page.astro';
+import { appLink } from '@/lib/env';
+
+const blocks = [
+  {
+    kicker: '01 · CAPTURE',
+    title: 'Four frames in eight seconds.',
+    body: 'Choose a timer, watch the mirrored preview, and let the booth run automatically—or upload photos from your camera roll.',
+  },
+  {
+    kicker: '02 · STUDIO',
+    title: 'Non-destructive editing.',
+    body: 'Your original shots are never overwritten. Adjust exposure, temperature, grain, and overlays with full undo and redo.',
+  },
+  {
+    kicker: '03 · LOOKS',
+    title: 'Twelve film-inspired grades.',
+    body: 'From soft Rose and Porcelain to crisp Noir and Golden, every look runs on a shared GPU pipeline in your browser.',
+  },
+  {
+    kicker: '04 · SHARE',
+    title: 'Sized for where you post.',
+    body: 'Export at full resolution for Stories, Portrait Feed, Square, or native photo strips—plus shareable look links.',
+  },
+];
+---
+
+<Page
+  title="The SNAPIN Experience — Strips, Grids & Polaroids"
+  description="Explore capture modes, templates and film-inspired looks in the SNAPIN online photobooth."
+  path="/experience"
+  kicker="THE EXPERIENCE"
+  heading="Inside the booth."
+>
+  <div class="space-y-12">
+    {
+      blocks.map((b) => (
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center border-t border-sand-300 pt-10">
+          <div class="md:col-span-5">
+            <p class="mono-xs text-rose-700 m-0 mb-2">{b.kicker}</p>
+            <h2 class="display-md text-cocoa-900 m-0">{b.title}</h2>
+          </div>
+          <div class="md:col-span-7">
+            <p class="text-[1.0625rem] text-cocoa-700 measure m-0">{b.body}</p>
+          </div>
+        </section>
+      ))
+    }
+
+    <div class="pt-6">
+      <a
+        href={appLink('/?ref=experience')}
+        class="inline-flex items-center justify-center h-14 px-8 rounded-full bg-rose-700 text-white font-medium no-underline hover:bg-rose-900"
+      >
+        Enter the booth
+      </a>
+    </div>
+  </div>
+</Page>

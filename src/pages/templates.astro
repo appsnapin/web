@@ -1,0 +1,101 @@
+---
+import Page from '@/layouts/Page.astro';
+import templates from '@/content/templates-preview.json';
+import { appLink } from '@/lib/env';
+
+const categories = ['All', 'Strips', 'Grids', 'Polaroid', 'Editorial', 'Scrapbook', 'Occasion'];
+const photos = [
+  '/images/photo-01.jpg',
+  '/images/photo-02.jpg',
+  '/images/photo-03.jpg',
+  '/images/photo-04.jpg',
+  '/images/photo-05.jpg',
+  '/images/photo-06.jpg',
+  '/images/photo-07.jpg',
+  '/images/photo-08.jpg',
+  '/images/photo-09.jpg',
+];
+---
+
+<Page
+  title="Photo Strip & Collage Templates — SNAPIN"
+  description="Browse photo strip, grid, polaroid and scrapbook templates you can customise in the SNAPIN online photobooth."
+  path="/templates"
+  kicker="TEMPLATES"
+  heading="Frames with a point of view."
+>
+  <div class="flex flex-wrap gap-2 mb-8">
+    {
+      categories.map((cat, idx) => (
+        <button
+          type="button"
+          data-cat-chip={cat}
+          class={`px-4 py-2 rounded-full text-[0.8125rem] font-medium cursor-pointer border ${
+            idx === 0
+              ? 'bg-rose-700 text-white border-rose-700'
+              : 'bg-white text-cocoa-700 border-sand-300'
+          }`}
+        >
+          {cat}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {
+      templates.map((t, idx) => (
+        <article
+          data-tpl-card
+          data-category={t.category}
+          class="group rounded-[24px] bg-white border border-sand-300 p-5 flex flex-col justify-between shadow-sm"
+        >
+          <div>
+            <div class="aspect-[4/5] rounded-xl bg-cream-200 mb-4 overflow-hidden relative">
+              <img
+                src={photos[idx % photos.length]}
+                alt={`${t.name} template preview`}
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <span class="absolute bottom-2.5 right-2.5 mono-xs bg-white/90 text-cocoa-900 px-2.5 py-1 rounded-full">
+                {t.ratio} · {t.slots} SLOTS
+              </span>
+            </div>
+            <h2 class="text-lg font-semibold text-cocoa-900 m-0">{t.name}</h2>
+            <p class="mono-xs text-cocoa-500 m-0 mt-1">{t.category}</p>
+          </div>
+          <a
+            href={appLink(`/booth?template=${t.id}&shots=${t.slots}`)}
+            class="mt-5 inline-flex items-center justify-center h-11 rounded-full bg-blush-200 text-rose-900 text-[0.875rem] font-semibold no-underline hover:bg-blush-300"
+          >
+            Use this template
+          </a>
+        </article>
+      ))
+    }
+  </div>
+
+  <script>
+    const chips = document.querySelectorAll<HTMLButtonElement>('[data-cat-chip]');
+    const cards = document.querySelectorAll<HTMLElement>('[data-tpl-card]');
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const selected = chip.dataset.catChip;
+        chips.forEach((c) => {
+          const active = c === chip;
+          c.classList.toggle('bg-rose-700', active);
+          c.classList.toggle('text-white', active);
+          c.classList.toggle('border-rose-700', active);
+          c.classList.toggle('bg-white', !active);
+          c.classList.toggle('text-cocoa-700', !active);
+          c.classList.toggle('border-sand-300', !active);
+        });
+        cards.forEach((card) => {
+          const match = selected === 'All' || card.dataset.category === selected;
+          card.style.display = match ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</Page>

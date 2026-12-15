@@ -1,0 +1,11 @@
+[
+  { "id": "strip-v-classic", "name": "Classic Strip", "category": "Strips", "slots": 4, "ratio": "1:3" },
+  { "id": "strip-v-mini3", "name": "Mini Strip", "category": "Strips", "slots": 3, "ratio": "2:5" },
+  { "id": "strip-v-film", "name": "Film Roll Strip", "category": "Strips", "slots": 4, "ratio": "1:3" },
+  { "id": "grid-2x2", "name": "Grid 2×2", "category": "Grids", "slots": 4, "ratio": "1:1" },
+  { "id": "grid-2x3", "name": "Grid 2×3", "category": "Grids", "slots": 6, "ratio": "2:3" },
+  { "id": "polaroid-classic", "name": "Polaroid Classic", "category": "Polaroid", "slots": 1, "ratio": "5:6" },
+  { "id": "editorial-masthead", "name": "Editorial Masthead", "category": "Editorial", "slots": 1, "ratio": "4:5" },
+  { "id": "scrap-tape", "name": "Scrapbook Tape", "category": "Scrapbook", "slots": 4, "ratio": "4:5" },
+  { "id": "occ-birthday", "name": "Birthday Strip", "category": "Occasion", "slots": 4, "ratio": "1:3" }
+]

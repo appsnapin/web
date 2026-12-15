@@ -1,0 +1,184 @@
+---
+import filters from '@/content/filters.json';
+
+const cssFilters: Record<string, string> = {
+  original: 'none',
+  rose: 'sepia(0.18) saturate(1.12) hue-rotate(-14deg) brightness(1.04)',
+  porcelain: 'brightness(1.08) contrast(0.92) saturate(0.86)',
+  film: 'contrast(1.08) sepia(0.12) saturate(1.06)',
+  vintage: 'sepia(0.32) contrast(0.94) brightness(0.98) saturate(0.84)',
+  mono: 'grayscale(1) contrast(1.06) brightness(1.03)',
+  noir: 'grayscale(1) contrast(1.38) brightness(0.92)',
+  flash: 'brightness(1.14) contrast(1.16) saturate(0.95)',
+  dream: 'brightness(1.06) contrast(0.9) saturate(0.92) blur(0.4px)',
+  cool: 'hue-rotate(12deg) saturate(0.92) contrast(1.04)',
+  golden: 'sepia(0.24) saturate(1.2) brightness(1.04)',
+  fade: 'contrast(0.84) brightness(1.06) saturate(0.88)',
+};
+---
+
+<section id="chapter-looks" data-scene="looks" class="py-24 px-6 bg-ivory-50">
+  <div class="max-w-5xl mx-auto">
+    <p class="mono-xs text-rose-700 m-0 mb-2" data-reveal>05 · TWELVE LOOKS</p>
+    <h2 class="display-lg text-cocoa-900 m-0 mb-8" data-reveal>Choose your light.</h2>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7" data-reveal>
+        <div
+          id="ba-container"
+          class="aspect-[4/5] rounded-[28px] border border-sand-300 overflow-hidden relative select-none shadow-md bg-cream-200"
+        >
+          <!-- Filtered (After) full layer -->
+          <img
+            id="looks-after-img"
+            src="/images/photo-03.jpg"
+            alt="Portrait with selected filter look"
+            class="absolute inset-0 w-full h-full object-cover transition-[filter] duration-300"
+          />
+
+          <!-- Original (Before) clipped layer -->
+          <div
+            id="ba-before-wrap"
+            class="absolute inset-0 overflow-hidden"
+            style="clip-path: inset(0 50% 0 0);"
+          >
+            <img
+              src="/images/photo-03.jpg"
+              alt="Original unfiltered portrait"
+              class="w-full h-full object-cover"
+            />
+          </div>
+
+          <!-- Labels -->
+          <span class="absolute top-4 left-4 mono-xs bg-white/85 text-cocoa-900 px-2.5 py-1 rounded-full backdrop-blur-sm">
+            ORIGINAL
+          </span>
+          <span
+            id="looks-badge"
+            class="absolute top-4 right-4 mono-xs bg-rose-700 text-white px-2.5 py-1 rounded-full"
+          >
+            ORIGINAL
+          </span>
+
+          <!-- Draggable Divider -->
+          <div
+            id="ba-handle"
+            role="slider"
+            tabindex="0"
+            aria-label="Before and after filter comparison"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="50"
+            class="absolute inset-y-0 w-0.5 bg-white shadow-lg cursor-ew-resize z-10"
+            style="left: 50%;"
+          >
+            <div class="w-11 h-11 rounded-full bg-white border-2 border-rose-700 shadow-md flex items-center justify-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-rose-900 font-mono text-xs">
+              ↔
+            </div>
+          </div>
+        </div>
+        <p id="looks-preview-desc" class="text-[0.9375rem] text-cocoa-700 mt-3 m-0">
+          Clean sensor colour with subtle dither. Drag the slider to compare.
+        </p>
+      </div>
+
+      <div class="lg:col-span-5" data-reveal>
+        <div
+          role="tablist"
+          aria-label="Filter looks"
+          class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2"
+        >
+          {
+            filters.map((f, idx) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-filter-tab
+                data-id={f.id}
+                data-name={f.name}
+                data-desc={f.desc}
+                data-css={cssFilters[f.id] ?? 'none'}
+                class={`px-4 py-3 rounded-2xl border text-left text-[0.875rem] font-medium cursor-pointer transition-colors ${
+                  idx === 0
+                    ? 'bg-blush-200 border-rose-700 text-rose-900'
+                    : 'bg-white border-sand-300 text-cocoa-900 hover:bg-cream-200'
+                }`}
+              >
+                {f.name}
+              </button>
+            ))
+          }
+        </div>
+        <p class="mt-6 text-[0.875rem] text-cocoa-700">
+          <a href="/filters" class="text-rose-700 font-semibold no-underline hover:underline">
+            Explore all 12 looks →
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-filter-tab]');
+  const afterImg = document.getElementById('looks-after-img') as HTMLImageElement | null;
+  const badge = document.getElementById('looks-badge');
+  const descEl = document.getElementById('looks-preview-desc');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => {
+        t.setAttribute('aria-selected', 'false');
+        t.classList.remove('bg-blush-200', 'border-rose-700', 'text-rose-900');
+        t.classList.add('bg-white', 'border-sand-300', 'text-cocoa-900');
+      });
+      tab.setAttribute('aria-selected', 'true');
+      tab.classList.add('bg-blush-200', 'border-rose-700', 'text-rose-900');
+      tab.classList.remove('bg-white', 'border-sand-300', 'text-cocoa-900');
+
+      if (afterImg && tab.dataset.css) afterImg.style.filter = tab.dataset.css;
+      if (badge && tab.dataset.name) badge.textContent = tab.dataset.name.toUpperCase();
+      if (descEl && tab.dataset.desc) descEl.textContent = tab.dataset.desc;
+    });
+  });
+
+  // Interactive before/after slider
+  const container = document.getElementById('ba-container');
+  const beforeWrap = document.getElementById('ba-before-wrap');
+  const handle = document.getElementById('ba-handle');
+  let pct = 50;
+  let dragging = false;
+
+  const setPct = (next: number) => {
+    pct = Math.max(0, Math.min(100, next));
+    if (beforeWrap) beforeWrap.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+    if (handle) {
+      handle.style.left = `${pct}%`;
+      handle.setAttribute('aria-valuenow', String(Math.round(pct)));
+    }
+  };
+
+  const updateFromClientX = (clientX: number) => {
+    if (!container) return;
+    const rect = container.getBoundingClientRect();
+    setPct(((clientX - rect.left) / rect.width) * 100);
+  };
+
+  handle?.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    handle.setPointerCapture(e.pointerId);
+    updateFromClientX(e.clientX);
+  });
+  container?.addEventListener('pointermove', (e) => {
+    if (dragging) updateFromClientX(e.clientX);
+  });
+  window.addEventListener('pointerup', () => {
+    dragging = false;
+  });
+  handle?.addEventListener('keydown', (e) => {
+    const step = e.shiftKey ? 10 : 2;
+    if (e.key === 'ArrowLeft') setPct(pct - step);
+    if (e.key === 'ArrowRight') setPct(pct + step);
+  });
+</script>

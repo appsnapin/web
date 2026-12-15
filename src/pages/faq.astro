@@ -1,0 +1,25 @@
+---
+import Page from '@/layouts/Page.astro';
+import { FAQ_ITEMS } from '@/content/faq';
+import { faqJsonLd } from '@/lib/jsonld';
+---
+
+<Page
+  title="FAQ — SNAPIN"
+  description="Frequently asked questions about the SNAPIN browser photobooth."
+  path="/faq"
+  kicker="QUESTIONS"
+  heading="Frequently asked."
+  jsonLd={faqJsonLd(FAQ_ITEMS)}
+>
+  <div class="max-w-3xl space-y-3">
+    {
+      FAQ_ITEMS.map((item) => (
+        <details class="rounded-[20px] bg-white border border-sand-300 p-5">
+          <summary class="font-semibold text-cocoa-900 cursor-pointer">{item.q}</summary>
+          <p class="text-[0.9375rem] text-cocoa-700 mt-3 mb-0">{item.a}</p>
+        </details>
+      ))
+    }
+  </div>
+</Page>

@@ -1,0 +1,14 @@
+[
+  { "id": "original", "name": "Original", "desc": "Clean sensor colour with subtle dither.", "tone": "#F7F1ED" },
+  { "id": "rose", "name": "Rose", "desc": "Warm blush highlights and lifted rose shadows.", "tone": "#E8C9CB" },
+  { "id": "porcelain", "name": "Porcelain", "desc": "Bright, cool-neutral skin and soft contrast.", "tone": "#FBF8F5" },
+  { "id": "film", "name": "Film", "desc": "Warm midtones, subtle green shadows, fine grain.", "tone": "#D9D2C5" },
+  { "id": "vintage", "name": "Vintage", "desc": "Faded blacks, warm amber cast, nostalgic halation.", "tone": "#DFC9B4" },
+  { "id": "mono", "name": "Mono", "desc": "Soft neutral black & white with silky mids.", "tone": "#C8C4C2" },
+  { "id": "noir", "name": "Noir", "desc": "High-contrast monochrome with deep vignette.", "tone": "#342C30" },
+  { "id": "flash", "name": "Flash", "desc": "Direct-flash centre pop with cool-white highlights.", "tone": "#EDEFF2" },
+  { "id": "dream", "name": "Dream", "desc": "Soft pastel bloom and lifted highlights.", "tone": "#F2DEDF" },
+  { "id": "cool", "name": "Cool", "desc": "Crisp blue shadows and clean highlights.", "tone": "#D2DCE6" },
+  { "id": "golden", "name": "Golden", "desc": "Late-afternoon warmth and amber glow.", "tone": "#F4D5A9" },
+  { "id": "fade", "name": "Fade", "desc": "Matte, low-contrast finish with milky blacks.", "tone": "#E3DBD7" }
+]

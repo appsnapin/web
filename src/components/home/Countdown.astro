@@ -1,0 +1,50 @@
+---
+const frames = [
+  { src: '/images/photo-06.jpg', alt: 'Frame 1 portrait' },
+  { src: '/images/photo-07.jpg', alt: 'Frame 2 portrait' },
+  { src: '/images/photo-08.jpg', alt: 'Frame 3 portrait' },
+  { src: '/images/photo-09.jpg', alt: 'Frame 4 portrait' },
+];
+---
+
+<section
+  id="chapter-countdown"
+  data-scene="countdown"
+  class="min-h-dvh py-24 px-6 bg-night-900 text-ivory-50 flex items-center relative overflow-hidden"
+>
+  <div
+    data-countdown-flash
+    aria-hidden="true"
+    class="absolute inset-0 bg-ivory-50 opacity-0 pointer-events-none z-20"
+  />
+  <div class="max-w-5xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+    <div class="lg:col-span-7 text-center lg:text-left space-y-6" data-reveal>
+      <p class="mono-xs text-rose-400 m-0">03 · FOUR FRAMES IN EIGHT SECONDS</p>
+      <p class="sr-only">Three, two, one — four frames.</p>
+      <div aria-hidden="true" class="flex items-center justify-center lg:justify-start gap-8 sm:gap-12">
+        <span data-countdown-num class="font-display text-[5rem] sm:text-[8.5rem] leading-none">3</span>
+        <span data-countdown-num class="font-display text-[5rem] sm:text-[8.5rem] leading-none">2</span>
+        <span data-countdown-num class="font-display text-[5rem] sm:text-[8.5rem] leading-none">1</span>
+      </div>
+      <p class="text-[1.125rem] text-ivory-100/80 max-w-md mx-auto lg:mx-0 m-0">
+        A soft ivory flash, a gentle shutter click, and each frame drops into your strip.
+      </p>
+    </div>
+
+    <div class="lg:col-span-5 flex justify-center" data-reveal>
+      <div class="w-[210px] sm:w-[230px] bg-white p-3 rounded-2xl shadow-2xl flex flex-col gap-2">
+        {
+          frames.map((f, idx) => (
+            <div
+              data-countdown-frame={idx}
+              class="aspect-[13/10] rounded-lg overflow-hidden bg-blush-200 relative"
+            >
+              <img src={f.src} alt={f.alt} loading="lazy" class="w-full h-full object-cover" />
+            </div>
+          ))
+        }
+        <div class="pt-0.5 text-center mono-xs text-cocoa-500">DEVELOPING · 04/04</div>
+      </div>
+    </div>
+  </div>
+</section>

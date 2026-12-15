@@ -1,0 +1,38 @@
+---
+import { WEB_COPY } from '@/content/copy';
+import { appLink } from '@/lib/env';
+---
+
+<section
+  id="chapter-finale"
+  data-scene="finale"
+  class="py-28 px-6 text-center overflow-hidden"
+  style="background: var(--grad-blush);"
+>
+  <div class="max-w-3xl mx-auto space-y-6" data-reveal>
+    <div
+      data-finale-strip
+      class="w-44 mx-auto bg-white p-2.5 rounded-2xl strip-shadow border border-sand-300 grid grid-cols-2 gap-1.5 rotate-2 mb-8"
+    >
+      <img src="/images/photo-05.jpg" alt="" loading="lazy" class="aspect-square object-cover rounded-md" />
+      <img src="/images/photo-08.jpg" alt="" loading="lazy" class="aspect-square object-cover rounded-md" />
+      <img src="/images/photo-10.jpg" alt="" loading="lazy" class="aspect-square object-cover rounded-md" />
+      <img src="/images/photo-12.jpg" alt="" loading="lazy" class="aspect-square object-cover rounded-md" />
+    </div>
+
+    <p class="mono-xs text-rose-700 m-0">09 · STEP IN. SNAP IN.</p>
+    <h2 class="display-xl text-cocoa-900 m-0">Your turn.</h2>
+    <p class="text-[1.125rem] text-cocoa-700 max-w-md mx-auto m-0">
+      Four frames in eight seconds. Ready whenever you are.
+    </p>
+    <div class="pt-4">
+      <a
+        href={appLink('/?ref=finale')}
+        data-magnetic
+        class="inline-flex items-center justify-center h-14 px-9 rounded-full bg-rose-700 text-white text-[1rem] font-medium no-underline hover:bg-rose-900 transition-colors shadow-md"
+      >
+        {WEB_COPY.primaryCta}
+      </a>
+    </div>
+  </div>
+</section>

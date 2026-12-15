@@ -1,0 +1,55 @@
+---
+import Page from '@/layouts/Page.astro';
+---
+
+<Page
+  title="Contact & Support — SNAPIN"
+  description="Reach the SNAPIN team at hey@snapin.fun or on Instagram @appsnapin."
+  path="/contact"
+  kicker="CONTACT"
+  heading="Say hello."
+>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl">
+    <div class="rounded-[24px] bg-white border border-sand-300 p-6 space-y-2">
+      <p class="mono-xs text-cocoa-500 m-0">EMAIL</p>
+      <h2 class="text-xl font-semibold text-cocoa-900 m-0">hey@snapin.fun</h2>
+      <p class="text-[0.875rem] text-cocoa-700 m-0">Support, feedback, and press inquiries.</p>
+      <button
+        id="copy-email-btn"
+        type="button"
+        class="mt-3 px-4 py-2 rounded-full bg-blush-200 text-rose-900 text-[0.8125rem] font-semibold cursor-pointer"
+      >
+        Copy email
+      </button>
+    </div>
+
+    <div class="rounded-[24px] bg-white border border-sand-300 p-6 space-y-2">
+      <p class="mono-xs text-cocoa-500 m-0">INSTAGRAM</p>
+      <h2 class="text-xl font-semibold text-cocoa-900 m-0">@appsnapin</h2>
+      <p class="text-[0.875rem] text-cocoa-700 m-0">Share your strips and tag us.</p>
+      <a
+        href="https://instagram.com/appsnapin"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-3 inline-flex items-center px-4 py-2 rounded-full bg-white border border-sand-300 text-cocoa-900 text-[0.8125rem] font-semibold no-underline"
+      >
+        Open Instagram →
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('copy-email-btn');
+    btn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('hey@snapin.fun');
+        btn.textContent = 'Copied';
+        setTimeout(() => {
+          btn.textContent = 'Copy email';
+        }, 2000);
+      } catch {
+        btn.textContent = 'hey@snapin.fun';
+      }
+    });
+  </script>
+</Page>

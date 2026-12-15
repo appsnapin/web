@@ -1,0 +1,8 @@
+[
+  { "id": "insp-01", "title": "Sunday Coffee", "category": "Polaroid", "template": "polaroid-classic", "photo": "/images/photo-08.jpg" },
+  { "id": "insp-02", "title": "Couple Embrace", "category": "Duo", "template": "duo-side", "photo": "/images/photo-04.jpg" },
+  { "id": "insp-03", "title": "Coffee With Friends", "category": "Grids", "template": "grid-2x2", "photo": "/images/photo-01.jpg" },
+  { "id": "insp-04", "title": "Golden Hour Portrait", "category": "Editorial", "template": "editorial-masthead", "photo": "/images/photo-03.jpg" },
+  { "id": "insp-05", "title": "Sparklers at Dusk", "category": "Occasion", "template": "occ-birthday", "photo": "/images/photo-07.jpg" },
+  { "id": "insp-06", "title": "Friends Selfie", "category": "Scrapbook", "template": "scrap-tape", "photo": "/images/photo-11.jpg" }
+]

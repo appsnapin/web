@@ -1,0 +1,165 @@
+---
+import { appLink } from '@/lib/env';
+import { WEB_COPY } from '@/content/copy';
+
+const currentPath = Astro.url.pathname;
+const navLinks = [
+  { href: '/experience', label: 'Experience' },
+  { href: '/templates', label: 'Templates' },
+  { href: '/filters', label: 'Filters' },
+  { href: '/inspiration', label: 'Inspiration' },
+  { href: '/about', label: 'About' },
+];
+---
+
+<header class="fixed top-4 inset-x-4 z-[200] flex justify-center pointer-events-none">
+  <div
+    id="site-nav"
+    class="pointer-events-auto w-full max-w-[960px] h-14 lg:h-16 px-4 lg:px-5 rounded-full glass flex items-center justify-between transition-transform duration-300"
+  >
+    <a href="/" class="inline-flex items-center gap-2.5 no-underline text-cocoa-900" aria-label="SNAPIN Home">
+      <img src="/logo.png" alt="" class="h-7 w-auto object-contain select-none" />
+      <span class="font-display italic text-2xl leading-none tracking-tight">snapin</span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden lg:flex items-center gap-1">
+      {
+        navLinks.map((link) => {
+          const active = currentPath === link.href;
+          return (
+            <a
+              href={link.href}
+              class={`px-3.5 py-2 rounded-full text-[0.875rem] font-medium no-underline transition-colors ${
+                active
+                  ? 'text-rose-900 bg-blush-200'
+                  : 'text-cocoa-700 hover:text-cocoa-900 hover:bg-cream-200/70'
+              }`}
+            >
+              {link.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={appLink('/?ref=web')}
+        class="hidden lg:inline-flex items-center justify-center h-10 px-5 rounded-full bg-rose-700 text-white text-[0.8125rem] font-medium no-underline hover:bg-rose-900 transition-colors"
+      >
+        {WEB_COPY.primaryCta}
+      </a>
+
+      <button
+        id="mobile-menu-open"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu-sheet"
+        class="lg:hidden h-10 px-4 rounded-full bg-white/80 border border-sand-300 text-[0.8125rem] font-medium text-cocoa-900 cursor-pointer"
+      >
+        Menu
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile persistent bottom CTA -->
+<div class="lg:hidden fixed bottom-5 inset-x-0 z-[190] flex justify-center pointer-events-none px-4">
+  <a
+    href={appLink('/?ref=web')}
+    class="pointer-events-auto inline-flex items-center justify-center h-12 px-7 rounded-full bg-rose-700 text-white text-[0.875rem] font-medium no-underline shadow-lg"
+  >
+    {WEB_COPY.primaryCta}
+  </a>
+</div>
+
+<!-- Mobile full-screen menu sheet -->
+<div
+  id="mobile-menu-sheet"
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-label="Site navigation"
+  class="fixed inset-0 z-[500] bg-ivory-100 p-6 flex flex-col justify-between"
+>
+  <div class="flex items-center justify-between">
+    <span class="inline-flex items-center gap-2.5">
+      <img src="/logo.png" alt="" class="h-7 w-auto object-contain" />
+      <span class="font-display italic text-2xl text-cocoa-900">snapin</span>
+    </span>
+    <button
+      id="mobile-menu-close"
+      type="button"
+      aria-label="Close menu"
+      class="h-11 px-4 rounded-full bg-white border border-sand-300 text-[0.875rem] font-medium cursor-pointer"
+    >
+      Close
+    </button>
+  </div>
+
+  <ul class="list-none p-0 m-0 space-y-3">
+    {
+      [
+        { href: '/', label: 'Home' },
+        ...navLinks,
+        { href: '/faq', label: 'FAQ' },
+        { href: '/contact', label: 'Contact' },
+      ].map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class="font-display text-4xl text-cocoa-900 no-underline hover:text-rose-700 block py-1"
+          >
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <a
+    href={appLink('/?ref=web')}
+    class="inline-flex items-center justify-center h-14 rounded-full bg-rose-700 text-white text-[1rem] font-medium no-underline"
+  >
+    {WEB_COPY.primaryCta}
+  </a>
+</div>
+
+<script>
+  const openBtn = document.getElementById('mobile-menu-open');
+  const closeBtn = document.getElementById('mobile-menu-close');
+  const sheet = document.getElementById('mobile-menu-sheet');
+  const siteNav = document.getElementById('site-nav');
+
+  const toggleMenu = (show: boolean) => {
+    if (!sheet || !openBtn) return;
+    sheet.hidden = !show;
+    openBtn.setAttribute('aria-expanded', String(show));
+    document.body.style.overflow = show ? 'hidden' : '';
+  };
+
+  openBtn?.addEventListener('click', () => toggleMenu(true));
+  closeBtn?.addEventListener('click', () => toggleMenu(false));
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sheet && !sheet.hidden) toggleMenu(false);
+  });
+
+  // Scroll-aware nav hide/show and glass intensity
+  let lastY = window.scrollY;
+  window.addEventListener(
+    'scroll',
+    () => {
+      const y = window.scrollY;
+      if (siteNav) {
+        if (y > 140 && y > lastY) {
+          siteNav.style.transform = 'translateY(-130%)';
+        } else {
+          siteNav.style.transform = 'translateY(0)';
+        }
+      }
+      lastY = y;
+    },
+    { passive: true },
+  );
+</script>

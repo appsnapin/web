@@ -1,0 +1,121 @@
+---
+import { appLink } from '@/lib/env';
+
+const modes = [
+  {
+    id: 'strip-classic',
+    title: 'Classic Strip',
+    spec: '4 FRAMES · 600×1800',
+    photos: ['/images/photo-01.jpg', '/images/photo-02.jpg', '/images/photo-03.jpg', '/images/photo-04.jpg'],
+    layout: 'strip',
+  },
+  {
+    id: 'grid-4',
+    title: 'Grid 2×2',
+    spec: '4 FRAMES · 1600×1600',
+    photos: ['/images/photo-05.jpg', '/images/photo-06.jpg', '/images/photo-07.jpg', '/images/photo-08.jpg'],
+    layout: 'grid',
+  },
+  {
+    id: 'polaroid',
+    title: 'Polaroid',
+    spec: '1–3 FRAMES · 1080×1296',
+    photos: ['/images/photo-10.jpg'],
+    layout: 'polaroid',
+  },
+  {
+    id: 'collage',
+    title: 'Collage',
+    spec: '2–9 FRAMES · 1080×1350',
+    photos: ['/images/photo-11.jpg', '/images/photo-12.jpg'],
+    layout: 'collage',
+  },
+];
+---
+
+<section
+  id="chapter-four-ways"
+  data-scene="four-ways"
+  class="min-h-dvh py-20 lg:py-24 px-6 flex flex-col justify-center overflow-hidden"
+>
+  <div class="max-w-6xl mx-auto w-full mb-8 lg:mb-10" data-reveal>
+    <p class="mono-xs text-rose-700 m-0 mb-2">04 · CAPTURE MODES</p>
+    <h2 class="display-lg text-cocoa-900 m-0">Strip. Grid. Polaroid. Collage.</h2>
+  </div>
+
+  <div data-horizontal-viewport class="max-w-6xl mx-auto w-full">
+    <div
+      data-horizontal-track
+      class="flex flex-row flex-nowrap gap-5 lg:gap-7 overflow-x-auto lg:overflow-visible snap-x snap-mandatory lg:snap-none pb-4 lg:pb-0 -mx-6 px-6 lg:mx-0 lg:px-0 lg:w-max"
+    >
+      {
+        modes.map((m, idx) => (
+          <article
+            class="group w-[82vw] max-w-[330px] lg:w-[360px] shrink-0 snap-center rounded-[28px] bg-white border border-sand-300 p-5 lg:p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow"
+          >
+            <div>
+              <span class="mono-xs text-cocoa-500">0{idx + 1} / 04 · {m.spec}</span>
+
+              <div class="my-4 lg:my-5 aspect-[4/5] rounded-2xl bg-ivory-100 border border-sand-300/60 p-4 flex items-center justify-center overflow-hidden">
+                {m.layout === 'strip' && (
+                  <div class="w-24 lg:w-28 bg-white p-2 rounded-xl strip-shadow border border-sand-300 flex flex-col gap-1.5 transition-transform duration-300 group-hover:-rotate-1">
+                    {m.photos.map((src) => (
+                      <img src={src} alt="" loading="lazy" class="w-full aspect-[13/10] object-cover rounded-sm" />
+                    ))}
+                    <span class="text-center font-mono text-[8px] text-cocoa-500 pt-0.5">SNAPIN</span>
+                  </div>
+                )}
+                {m.layout === 'grid' && (
+                  <div class="w-full aspect-square bg-white p-2 rounded-xl strip-shadow border border-sand-300 grid grid-cols-2 gap-1.5 transition-transform duration-300 group-hover:scale-[1.02]">
+                    {m.photos.map((src) => (
+                      <img src={src} alt="" loading="lazy" class="w-full h-full object-cover rounded-sm" />
+                    ))}
+                  </div>
+                )}
+                {m.layout === 'polaroid' && (
+                  <div class="w-40 lg:w-44 bg-white p-2.5 pb-6 rounded-lg strip-shadow border border-sand-300 -rotate-2 transition-transform duration-300 group-hover:rotate-0">
+                    <img src={m.photos[0]} alt="" loading="lazy" class="w-full aspect-square object-cover rounded-xs" />
+                    <span class="block text-center font-display italic text-sm text-cocoa-700 pt-2">
+                      golden hour
+                    </span>
+                  </div>
+                )}
+                {m.layout === 'collage' && (
+                  <div class="relative w-full h-full flex items-center justify-center">
+                    <div class="relative -rotate-6 -translate-x-4 -translate-y-4">
+                      <span class="absolute -top-2 left-1/2 -translate-x-1/2 w-10 h-3 bg-blush-300/85 z-10 rotate-2" />
+                      <img
+                        src={m.photos[0]}
+                        alt=""
+                        loading="lazy"
+                        class="w-28 lg:w-32 aspect-[4/5] object-cover rounded-lg strip-shadow border-4 border-white"
+                      />
+                    </div>
+                    <div class="relative rotate-6 translate-x-4 translate-y-4">
+                      <span class="absolute -top-2 left-1/2 -translate-x-1/2 w-10 h-3 bg-blush-300/85 z-10 -rotate-3" />
+                      <img
+                        src={m.photos[1]}
+                        alt=""
+                        loading="lazy"
+                        class="w-28 lg:w-32 aspect-[4/5] object-cover rounded-lg strip-shadow border-4 border-white"
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <h3 class="text-xl font-semibold text-cocoa-900 m-0 mb-1">{m.title}</h3>
+            </div>
+            <a
+              href={appLink(`/booth?mode=${m.id}`)}
+              class="inline-flex items-center gap-1.5 text-[0.875rem] font-semibold text-rose-700 no-underline hover:underline"
+            >
+              <span>Try {m.title}</span>
+              <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

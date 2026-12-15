@@ -1,0 +1,40 @@
+---
+import Page from '@/layouts/Page.astro';
+import inspiration from '@/content/inspiration.json';
+import { appLink } from '@/lib/env';
+---
+
+<Page
+  title="Photobooth Inspiration — SNAPIN"
+  description="Curated photo strips and layouts to inspire your next session."
+  path="/inspiration"
+  kicker="INSPIRATION"
+  heading="Little moments, framed."
+>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {
+      inspiration.map((item) => (
+        <article class="group rounded-[24px] bg-white border border-sand-300 p-4 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="aspect-[4/5] rounded-xl bg-blush-200 mb-3 overflow-hidden">
+              <img
+                src={item.photo}
+                alt={item.title}
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <h2 class="text-[1rem] font-semibold text-cocoa-900 m-0">{item.title}</h2>
+            <p class="mono-xs text-cocoa-500 m-0 mt-1">{item.category}</p>
+          </div>
+          <a
+            href={appLink(`/booth?template=${item.template}`)}
+            class="mt-4 text-[0.875rem] font-semibold text-rose-700 no-underline hover:underline"
+          >
+            Open this template →
+          </a>
+        </article>
+      ))
+    }
+  </div>
+</Page>

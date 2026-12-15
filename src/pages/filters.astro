@@ -1,0 +1,50 @@
+---
+import Page from '@/layouts/Page.astro';
+import filters from '@/content/filters.json';
+
+const cssFilters: Record<string, string> = {
+  original: 'none',
+  rose: 'sepia(0.18) saturate(1.12) hue-rotate(-14deg) brightness(1.04)',
+  porcelain: 'brightness(1.08) contrast(0.92) saturate(0.86)',
+  film: 'contrast(1.08) sepia(0.12) saturate(1.06)',
+  vintage: 'sepia(0.32) contrast(0.94) brightness(0.98) saturate(0.84)',
+  mono: 'grayscale(1) contrast(1.06) brightness(1.03)',
+  noir: 'grayscale(1) contrast(1.38) brightness(0.92)',
+  flash: 'brightness(1.14) contrast(1.16) saturate(0.95)',
+  dream: 'brightness(1.06) contrast(0.9) saturate(0.92) blur(0.4px)',
+  cool: 'hue-rotate(12deg) saturate(0.92) contrast(1.04)',
+  golden: 'sepia(0.24) saturate(1.2) brightness(1.04)',
+  fade: 'contrast(0.84) brightness(1.06) saturate(0.88)',
+};
+---
+
+<Page
+  title="Aesthetic Photo Filters — SNAPIN"
+  description="Twelve film-inspired looks for your photobooth photos, from Rose to Noir."
+  path="/filters"
+  kicker="TWELVE LOOKS"
+  heading="Choose your light."
+>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {
+      filters.map((f) => (
+        <article class="rounded-[24px] bg-white border border-sand-300 p-5 space-y-3 shadow-sm">
+          <div class="aspect-[4/3] rounded-2xl border border-sand-300/60 overflow-hidden relative">
+            <img
+              src="/images/photo-03.jpg"
+              alt={`${f.name} look preview`}
+              loading="lazy"
+              class="w-full h-full object-cover"
+              style={`filter: ${cssFilters[f.id] ?? 'none'};`}
+            />
+            <span class="absolute bottom-2.5 left-2.5 mono-xs bg-white/90 text-cocoa-900 px-2.5 py-1 rounded-full">
+              {f.name}
+            </span>
+          </div>
+          <h2 class="text-lg font-semibold text-cocoa-900 m-0">{f.name}</h2>
+          <p class="text-[0.875rem] text-cocoa-700 m-0">{f.desc}</p>
+        </article>
+      ))
+    }
+  </div>
+</Page>

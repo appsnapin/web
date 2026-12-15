@@ -1,0 +1,45 @@
+---
+import { WEB_COPY } from '@/content/copy';
+import { appLink } from '@/lib/env';
+---
+
+<footer class="border-t border-sand-300 bg-ivory-50 py-14 px-6">
+  <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+    <div>
+      <div class="inline-flex items-center gap-2.5 mb-1">
+        <img src="/logo.png" alt="" class="h-8 w-auto object-contain" />
+        <p class="font-display italic text-3xl text-cocoa-900 m-0">snapin</p>
+      </div>
+      <p class="text-[0.875rem] text-cocoa-700 m-0">{WEB_COPY.footerLine}</p>
+    </div>
+
+    <div class="flex flex-wrap gap-x-6 gap-y-2 text-[0.875rem]">
+      <a href={appLink('/?ref=footer')} class="text-rose-700 font-medium no-underline hover:underline">
+        {WEB_COPY.primaryCta}
+      </a>
+      <a href="/templates" class="text-cocoa-700 no-underline hover:text-cocoa-900">Templates</a>
+      <a href="/filters" class="text-cocoa-700 no-underline hover:text-cocoa-900">Filters</a>
+      <a href="/faq" class="text-cocoa-700 no-underline hover:text-cocoa-900">FAQ</a>
+      <a href="/privacy" class="text-cocoa-700 no-underline hover:text-cocoa-900">Privacy</a>
+      <a href="/terms" class="text-cocoa-700 no-underline hover:text-cocoa-900">Terms</a>
+      <a href="/contact" class="text-cocoa-700 no-underline hover:text-cocoa-900">Contact</a>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto mt-10 pt-6 border-t border-sand-300/70 flex flex-wrap items-center justify-between gap-4 text-[0.75rem] text-cocoa-500">
+    <span>© {new Date().getFullYear()} SNAPIN. All rights reserved.</span>
+    <div class="flex items-center gap-4">
+      <a href="mailto:hey@snapin.fun" class="text-cocoa-700 no-underline hover:underline">
+        hey@snapin.fun
+      </a>
+      <a
+        href="https://instagram.com/appsnapin"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-cocoa-700 no-underline hover:underline"
+      >
+        Instagram @appsnapin
+      </a>
+    </div>
+  </div>
+</footer>
