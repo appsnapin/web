@@ -4,7 +4,7 @@ import Page from '@/layouts/Page.astro';
 
 <Page
   title="Contact & Support — SNAPIN"
-  description="Reach the SNAPIN team at hey@snapin.fun or on Instagram @appsnapin."
+  description="Reach the SNAPIN team at surujbrh@outlook.com or on Instagram @appsnapin."
   path="/contact"
   kicker="CONTACT"
   heading="Say hello."
@@ -12,7 +12,7 @@ import Page from '@/layouts/Page.astro';
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl">
     <div class="rounded-[24px] bg-white border border-sand-300 p-6 space-y-2">
       <p class="mono-xs text-cocoa-500 m-0">EMAIL</p>
-      <h2 class="text-xl font-semibold text-cocoa-900 m-0">hey@snapin.fun</h2>
+      <h2 class="text-xl font-semibold text-cocoa-900 m-0">surujbrh@outlook.com</h2>
       <p class="text-[0.875rem] text-cocoa-700 m-0">Support, feedback, and press inquiries.</p>
       <button
         id="copy-email-btn"
@@ -42,13 +42,13 @@ import Page from '@/layouts/Page.astro';
     const btn = document.getElementById('copy-email-btn');
     btn?.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText('hey@snapin.fun');
+        await navigator.clipboard.writeText('surujbrh@outlook.com');
         btn.textContent = 'Copied';
         setTimeout(() => {
           btn.textContent = 'Copy email';
         }, 2000);
       } catch {
-        btn.textContent = 'hey@snapin.fun';
+        btn.textContent = 'surujbrh@outlook.com';
       }
     });
   </script>

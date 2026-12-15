@@ -1,3 +1,2 @@
-https://www.snapin.fun/* https://snapin.fun/:splat 301
-/app https://try.snapin.fun 302
-/try https://try.snapin.fun 302
+/app https://snapin-app-six.vercel.app 302
+/try https://snapin-app-six.vercel.app 302

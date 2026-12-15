@@ -10,7 +10,7 @@ export function organizationJsonLd() {
     sameAs: ['https://instagram.com/appsnapin'],
     contactPoint: {
       '@type': 'ContactPoint',
-      email: 'hey@snapin.fun',
+      email: 'surujbrh@outlook.com',
       contactType: 'customer support',
     },
   };

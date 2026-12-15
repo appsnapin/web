@@ -1,4 +1,4 @@
-# SNAPIN Web (`snapin.fun`)
+# SNAPIN Web (`snapin-web-teal.vercel.app`)
 
 Marketing website for SNAPIN built with Astro 5, Tailwind CSS 4, GSAP + ScrollTrigger, and Lenis.
 

@@ -5,6 +5,6 @@ export const WEB_COPY = {
   primaryCta: 'Enter the booth',
   secondaryCta: 'See how it works',
   footerLine: 'Made for the in-between moments.',
-  email: 'hey@snapin.fun',
+  email: 'surujbrh@outlook.com',
   instagram: '@appsnapin',
 } as const;
