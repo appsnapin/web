@@ -1,7 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { splitWords } from './split';
 import { MOTION_TOKENS } from './tokens';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -56,31 +55,31 @@ export function initMotionRuntime(): () => void {
         const strip = hero.querySelector<HTMLElement>('[data-hero-strip]');
         const ctas = hero.querySelector<HTMLElement>('[data-hero-ctas]');
 
-        const words = h1 ? splitWords(h1) : [];
-        const tl = gsap.timeline({ delay: 0.08 });
-
-        if (words.length > 0) {
-          gsap.set(words, { yPercent: 110 });
-          tl.to(words, {
-            yPercent: 0,
-            duration: full ? 0.9 : 0.7,
-            stagger: 0.06,
-            ease: MOTION_TOKENS.easeOutExpo,
-          });
+        if (h1) {
+          gsap.fromTo(
+            h1,
+            { y: 24, opacity: 0.01 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: full ? 0.85 : 0.65,
+              ease: MOTION_TOKENS.easeOutExpo,
+            },
+          );
         }
 
         if (strip) {
-          gsap.set(strip, { y: 60, opacity: 0, rotate: 4 });
-          tl.to(
+          gsap.fromTo(
             strip,
+            { y: 50, opacity: 0.01, rotate: 4 },
             {
               y: 0,
               opacity: 1,
               rotate: -3,
               duration: full ? 1.0 : 0.8,
+              delay: 0.15,
               ease: MOTION_TOKENS.easeOutExpo,
             },
-            0.18,
           );
 
           if (lite) {
@@ -98,16 +97,16 @@ export function initMotionRuntime(): () => void {
         }
 
         if (ctas) {
-          gsap.set(ctas, { y: 16, opacity: 0 });
-          tl.to(
+          gsap.fromTo(
             ctas,
+            { y: 16, opacity: 0.01 },
             {
               y: 0,
               opacity: 1,
               duration: 0.55,
+              delay: 0.3,
               ease: MOTION_TOKENS.easeOutExpo,
             },
-            0.4,
           );
         }
 
